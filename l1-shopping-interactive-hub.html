@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L1 Shopping Writing Practice</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2D5F5D;
+            --secondary: #E85D04;
+            --accent: #F4A261;
+            --bg: #FFFBF5;
+            --text: #1A1A1A;
+            --card-bg: #FFFFFF;
+            --shadow: rgba(45, 95, 93, 0.1);
+            --border: #E0DED8;
+            --correct: #10B981;
+            --incorrect: #EF4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lexend', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding-bottom: 2rem;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, #1a3f3d 100%);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        .header h1 {
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+        }
+
+        .level-badge {
+            background: var(--secondary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 700;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        .nav-pills {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            padding: 1rem 0;
+            margin-bottom: 1.5rem;
+        }
+
+        .nav-pill {
+            padding: 0.75rem 1.5rem;
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 25px;
+            cursor: pointer;
+            white-space: nowrap;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .nav-pill:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .nav-pill.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .genre-section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .genre-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 12px var(--shadow);
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .instructions {
+            background: #E0F2FE;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #0EA5E9;
+        }
+
+        .cloze-text {
+            background: #F9F7F4;
+            padding: 1.5rem;
+            border-left: 4px solid var(--accent);
+            border-radius: 8px;
+            line-height: 2.2;
+            font-size: 1.05rem;
+        }
+
+        .gap {
+            display: inline-block;
+            margin: 0 0.25rem;
+        }
+
+        select.dropdown {
+            padding: 0.4rem 0.6rem;
+            border: 2px solid var(--primary);
+            border-radius: 6px;
+            font-family: 'Lexend', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            background: white;
+            cursor: pointer;
+            min-width: 140px;
+            transition: all 0.3s ease;
+        }
+
+        select.dropdown:hover {
+            background: #F9F7F4;
+        }
+
+        select.dropdown.correct {
+            border-color: var(--correct);
+            background: #ECFDF5;
+        }
+
+        select.dropdown.incorrect {
+            border-color: var(--incorrect);
+            background: #FEE2E2;
+        }
+
+        .check-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, #1a3f3d 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin: 1.5rem 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px var(--shadow);
+            display: block;
+            width: 100%;
+        }
+
+        .check-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px var(--shadow);
+        }
+
+        .feedback {
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+            animation: slideIn 0.4s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feedback.success {
+            background: #ECFDF5;
+            border: 2px solid var(--correct);
+            color: #065F46;
+        }
+
+        .feedback.partial {
+            background: #FEF3C7;
+            border: 2px solid var(--secondary);
+            color: #92400E;
+        }
+
+        .score {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .grammar-note {
+            background: #EDE9FE;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 3px solid #7C3AED;
+        }
+
+        .grammar-note strong {
+            color: #7C3AED;
+        }
+
+        @media (max-width: 640px) {
+            .cloze-text {
+                font-size: 0.95rem;
+                padding: 1rem;
+            }
+            
+            select.dropdown {
+                font-size: 0.9rem;
+                min-width: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🛍️ L1 Shopping Writing Practice</h1>
+        <p>Interactive Cloze Activities</p>
+        <div class="level-badge">Level 1</div>
+    </div>
+
+    <div class="container">
+        <div class="nav-pills">
+            <button class="nav-pill active" onclick="showGenre('letter')">📄 Letter</button>
+            <button class="nav-pill" onclick="showGenre('email')">✉️ Email</button>
+            <button class="nav-pill" onclick="showGenre('blog')">💭 Blog</button>
+            <button class="nav-pill" onclick="showGenre('article')">📰 Article</button>
+            <button class="nav-pill" onclick="showGenre('story')">📖 Story</button>
+        </div>
+
+        <!-- LETTER SECTION -->
+        <div id="letter" class="genre-section active">
+            <div class="card">
+                <h2 class="card-title">Formal Letter: Complaint About Product Quality</h2>
+                
+                <div class="instructions">
+                    <strong>📝 Instructions:</strong> Choose the correct word or phrase from each dropdown menu. Focus on L1 complex grammar structures!
+                </div>
+
+                <div class="cloze-text" id="letter-text">
+                    <div style="text-align: right; margin-bottom: 2rem;">
+                        67 Richmond Road<br>
+                        Bristol<br>
+                        BS6 5EJ<br><br>
+                        25 January 2026
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        Customer Services Manager<br>
+                        FashionHub Ltd<br>
+                        200 Oxford Street<br>
+                        London<br>
+                        W1D 1NU
+                    </div>
+
+                    Dear Sir or Madam<br><br>
+
+                    I am writing to express my dissatisfaction with a coat 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="which" data-gap="1">
+                            <option value="">Choose...</option>
+                            <option value="that">that</option>
+                            <option value="which">which</option>
+                            <option value="who">who</option>
+                        </select>
+                    </span>
+                    I purchased from your online store on 10 January. 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="By the time" data-gap="2">
+                            <option value="">Choose...</option>
+                            <option value="When">When</option>
+                            <option value="By the time">By the time</option>
+                            <option value="After">After</option>
+                        </select>
+                    </span>
+                    the coat arrived, there 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="had been" data-gap="3">
+                            <option value="">Choose...</option>
+                            <option value="was">was</option>
+                            <option value="has been">has been</option>
+                            <option value="had been">had been</option>
+                        </select>
+                    </span>
+                    a significant delay and the quality was unsatisfactory.<br><br>
+
+                    <span class="gap">
+                        <select class="dropdown" data-answer="Firstly" data-gap="4">
+                            <option value="">Choose...</option>
+                            <option value="First">First</option>
+                            <option value="Firstly">Firstly</option>
+                            <option value="At first">At first</option>
+                        </select>
+                    </span>
+                    the material is 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="less durable" data-gap="5">
+                            <option value="">Choose...</option>
+                            <option value="less durable">less durable</option>
+                            <option value="fewer durable">fewer durable</option>
+                            <option value="not durable">not durable</option>
+                        </select>
+                    </span>
+                    than I expected based on the product description. 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="Secondly,In addition to this" data-gap="6">
+                            <option value="">Choose...</option>
+                            <option value="Secondly">Secondly</option>
+                            <option value="In addition to this">In addition to this</option>
+                            <option value="On the other hand">On the other hand</option>
+                        </select>
+                    </span>
+                    I had been expecting a coat in perfect condition as was advertised in the photos on your website. Unfortunately the one which was delivered had loose stitching and as a result I was extremely disappointed.<br><br>
+
+                    I 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="have been shopping" data-gap="8">
+                            <option value="">Choose...</option>
+                            <option value="shop">shop</option>
+                            <option value="have shopped">have shopped</option>
+                            <option value="have been shopping">have been shopping</option>
+                        </select>
+                    </span>
+                    with your company for several years and previously I 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="would" data-gap="9">
+                            <option value="">Choose...</option>
+                            <option value="used to">used to</option>
+                            <option value="would">would</option>
+                            <option value="will">will</option>
+                        </select>
+                    </span>
+                    always recommend your products to friends. 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="However,Yet" data-gap="10">
+                            <option value="">Choose...</option>
+                            <option value="However">However</option>
+                            <option value="Yet">Yet</option>
+                            <option value="Nevertheless">Nevertheless</option>
+                        </select>
+                    </span>
+                    this experience has seriously damaged my confidence in your brand.<br><br>
+
+                    It 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="would have been" data-gap="11">
+                            <option value="">Choose...</option>
+                            <option value="would be">would be</option>
+                            <option value="would have been">would have been</option>
+                            <option value="will be">will be</option>
+                        </select>
+                    </span>
+                    much better if the coat 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="had been checked" data-gap="12">
+                            <option value="">Choose...</option>
+                            <option value="was checked">was checked</option>
+                            <option value="had been checked">had been checked</option>
+                            <option value="has been checked">has been checked</option>
+                        </select>
+                    </span>
+                    thoroughly before it was dispatched. 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="Unless" data-gap="13">
+                            <option value="">Choose...</option>
+                            <option value="If">If</option>
+                            <option value="Unless">Unless</option>
+                            <option value="When">When</option>
+                        </select>
+                    </span>
+                    you offer a full refund or replacement, I 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="will be forced to" data-gap="14">
+                            <option value="">Choose...</option>
+                            <option value="must">must</option>
+                            <option value="will be forced to">will be forced to</option>
+                            <option value="have to">have to</option>
+                        </select>
+                    </span>
+                    escalate this complaint.<br><br>
+
+                    I look forward to your prompt response.<br><br>
+
+                    Yours faithfully<br><br>
+
+                    Jessica Thompson<br>
+                    <em>Jessica Thompson</em>
+                </div>
+
+                <button class="check-btn" onclick="checkAnswers('letter')">✓ Check My Answers</button>
+
+                <div class="feedback" id="letter-feedback"></div>
+
+                <div class="grammar-note">
+                    <strong>📚 L1 Structures in This Letter:</strong><br>
+                    • Defining relative clause (which)<br>
+                    • Past perfect (By the time...had been)<br>
+                    • Past Perfect Continuous (had been expecting)<br>
+                    • Discourse markers (Firstly, Secondly/In addition to this, However/Yet)<br>
+                    • Comparisons (less...than)<br>
+                    • Passive voice (was advertised, was delivered, had been checked)<br>
+                    • Discourse marker showing consequence (as a result)<br>
+                    • Present Perfect Continuous (have been shopping)<br>
+                    • Would for past habit<br>
+                    • Third Conditional (would have been...if...had been checked)<br>
+                    • Conditional with unless<br>
+                    • Passive construction (will be forced to)
+                </div>
+            </div>
+        </div>
+
+        <!-- EMAIL SECTION -->
+        <div id="email" class="genre-section">
+            <div class="card">
+                <h2 class="card-title">Formal Email: Enquiry About Sustainable Fashion</h2>
+                
+                <div class="instructions">
+                    <strong>📝 Instructions:</strong> Choose the correct word or phrase from each dropdown menu.
+                </div>
+
+                <div class="cloze-text" id="email-text">
+                    <strong>To:</strong> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="e2878c93978b908b8791a287968a8b81838e8483918a8b8d8ccc818dcc9789">[email&#160;protected]</a><br>
+                    <strong>Subject:</strong> Enquiry Regarding Manufacturing Ethics<br><br>
+
+                    Dear Ethical Fashion Team<br><br>
+
+                    I am writing to enquire about the manufacturing processes 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="employed,used" data-gap="14">
+                            <option value="">Choose...</option>
+                            <option value="employed">employed</option>
+                            <option value="used">used</option>
+                            <option value="doing">doing</option>
+                        </select>
+                    </span>
+                    by your company. 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="Having read" data-gap="15">
+                            <option value="">Choose...</option>
+                            <option value="Reading">Reading</option>
+                            <option value="Having read">Having read</option>
+                            <option value="After reading">After reading</option>
+                        </select>
+                    </span>
+                    several articles about fast fashion's environmental impact I have decided to shop more responsibly.<br><br>
+
+                    Could you tell me 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="where" data-gap="16">
+                            <option value="">Choose...</option>
+                            <option value="where">where</option>
+                            <option value="that">that</option>
+                            <option value="which">which</option>
+                        </select>
+                    </span>
+                    your garments are manufactured? I 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="have been researching" data-gap="17">
+                            <option value="">Choose...</option>
+                            <option value="research">research</option>
+                            <option value="have researched">have researched</option>
+                            <option value="have been researching">have been researching</option>
+                        </select>
+                    </span>
+                    ethical brands for several months and 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="the least" data-gap="18">
+                            <option value="">Choose...</option>
+                            <option value="least">least</option>
+                            <option value="the least">the least</option>
+                            <option value="less">less</option>
+                        </select>
+                    </span>
+                    I can do is ensure my purchases align with my values.<br><br>
+
+                    <span class="gap">
+                        <select class="dropdown" data-answer="In addition to this" data-gap="19">
+                            <option value="">Choose...</option>
+                            <option value="Also">Also</option>
+                            <option value="In addition to this">In addition to this</option>
+                            <option value="And">And</option>
+                        </select>
+                    </span>
+                    I would appreciate information about the workers 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="whose" data-gap="20">
+                            <option value="">Choose...</option>
+                            <option value="who">who</option>
+                            <option value="whose">whose</option>
+                            <option value="that">that</option>
+                        </select>
+                    </span>
+                    labour produces your clothing. 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="If" data-gap="21">
+                            <option value="">Choose...</option>
+                            <option value="If">If</option>
+                            <option value="Unless">Unless</option>
+                            <option value="When">When</option>
+                        </select>
+                    </span>
+                    companies were more transparent about their supply chains, consumers 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="would" data-gap="22">
+                            <option value="">Choose...</option>
+                            <option value="will">will</option>
+                            <option value="would">would</option>
+                            <option value="could">could</option>
+                        </select>
+                    </span>
+                    make better-informed decisions.<br><br>
+
+                    I 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="ought to" data-gap="23">
+                            <option value="">Choose...</option>
+                            <option value="should">should</option>
+                            <option value="ought to">ought to</option>
+                            <option value="must">must</option>
+                        </select>
+                    </span>
+                    mention that I am particularly impressed by your commitment to sustainability. Thank you for your time and I look forward to hearing from you.<br><br>
+
+                    Best regards<br>
+                    Daniel Martinez
+                </div>
+
+                <button class="check-btn" onclick="checkAnswers('email')">✓ Check My Answers</button>
+
+                <div class="feedback" id="email-feedback"></div>
+
+                <div class="grammar-note">
+                    <strong>📚 L1 Structures in This Email:</strong><br>
+                    • Passive voice (employed/used)<br>
+                    • Participial clause (Having read)<br>
+                    • Embedded question (where)<br>
+                    • Present Perfect Continuous<br>
+                    • Superlative with 'the least'<br>
+                    • Discourse marker (In addition to this)<br>
+                    • Relative clause with 'whose'<br>
+                    • Second Conditional (If...would)<br>
+                    • Modal for obligation (ought to)
+                </div>
+            </div>
+        </div>
+
+        <!-- BLOG SECTION -->
+        <div id="blog" class="genre-section">
+            <div class="card">
+                <h2 class="card-title">Blog Post: My Journey to Conscious Consumption</h2>
+                
+                <div class="instructions">
+                    <strong>📝 Instructions:</strong> Choose the correct word or phrase from each dropdown menu.
+                </div>
+
+                <div class="cloze-text" id="blog-text">
+                    <strong>Breaking Free from Fast Fashion</strong><br><br>
+
+                    <span class="gap">
+                        <select class="dropdown" data-answer="Giving up" data-gap="24">
+                            <option value="">Choose...</option>
+                            <option value="Give up">Give up</option>
+                            <option value="Giving up">Giving up</option>
+                            <option value="To give up">To give up</option>
+                        </select>
+                    </span>
+                    fast fashion has been one of 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="the most challenging" data-gap="25">
+                            <option value="">Choose...</option>
+                            <option value="most challenging">most challenging</option>
+                            <option value="the most challenging">the most challenging</option>
+                            <option value="more challenging">more challenging</option>
+                        </select>
+                    </span>
+                    yet rewarding decisions of my life. I 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="would" data-gap="26">
+                            <option value="">Choose...</option>
+                            <option value="used to">used to</option>
+                            <option value="would">would</option>
+                            <option value="will">will</option>
+                        </select>
+                    </span>
+                    spend every weekend browsing high-street stores 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="where" data-gap="27">
+                            <option value="">Choose...</option>
+                            <option value="that">that</option>
+                            <option value="where">where</option>
+                            <option value="which">which</option>
+                        </select>
+                    </span>
+                    trendy clothes were sold at impossibly low prices.<br><br>
+
+                    <span class="gap">
+                        <select class="dropdown" data-answer="However" data-gap="28">
+                            <option value="">Choose...</option>
+                            <option value="But">But</option>
+                            <option value="However">However</option>
+                            <option value="Although">Although</option>
+                        </select>
+                    </span>
+                    everything changed last year. 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="By the time" data-gap="29">
+                            <option value="">Choose...</option>
+                            <option value="When">When</option>
+                            <option value="By the time">By the time</option>
+                            <option value="After">After</option>
+                        </select>
+                    </span>
+                    I watched a documentary about textile workers there 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="had been" data-gap="30">
+                            <option value="">Choose...</option>
+                            <option value="was">was</option>
+                            <option value="had been">had been</option>
+                            <option value="has been">has been</option>
+                        </select>
+                    </span>
+                    years of exploitation that I had unknowingly supported. I 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="should have" data-gap="31">
+                            <option value="">Choose...</option>
+                            <option value="should">should</option>
+                            <option value="should have">should have</option>
+                            <option value="must have">must have</option>
+                        </select>
+                    </span>
+                    educated myself sooner about the consequences of my shopping habits.<br><br>
+
+                    Now I 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="buy" data-gap="32">
+                            <option value="">Choose...</option>
+                            <option value="buy">buy</option>
+                            <option value="have bought">have bought</option>
+                            <option value="am buying">am buying</option>
+                        </select>
+                    </span>
+                    secondhand clothes and support small ethical brands. 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="If" data-gap="33">
+                            <option value="">Choose...</option>
+                            <option value="If">If</option>
+                            <option value="Unless">Unless</option>
+                            <option value="When">When</option>
+                        </select>
+                    </span>
+                    everyone reduced their consumption by just 20%, the environmental impact 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="would be" data-gap="34">
+                            <option value="">Choose...</option>
+                            <option value="will be">will be</option>
+                            <option value="would be">would be</option>
+                            <option value="is">is</option>
+                        </select>
+                    </span>
+                    significant. It's worth the effort 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="isn't it" data-gap="35">
+                            <option value="">Choose...</option>
+                            <option value="isn't it">isn't it</option>
+                            <option value="doesn't it">doesn't it</option>
+                            <option value="is it">is it</option>
+                        </select>
+                    </span>
+                    ?
+                </div>
+
+                <button class="check-btn" onclick="checkAnswers('blog')">✓ Check My Answers</button>
+
+                <div class="feedback" id="blog-feedback"></div>
+
+                <div class="grammar-note">
+                    <strong>📚 L1 Structures in This Blog:</strong><br>
+                    • Gerund as subject (Giving up)<br>
+                    • Superlative adjective<br>
+                    • Would for past habit<br>
+                    • Relative clause with 'where'<br>
+                    • Discourse marker (However)<br>
+                    • Past perfect (By the time...had been)<br>
+                    • Modal for past regret (should have)<br>
+                    • Present Perfect Continuous<br>
+                    • Second Conditional (If...would)<br>
+                    • Question tag
+                </div>
+            </div>
+        </div>
+
+        <!-- ARTICLE SECTION -->
+        <div id="article" class="genre-section">
+            <div class="card">
+                <h2 class="card-title">Article: The True Cost of Cheap Clothing</h2>
+                
+                <div class="instructions">
+                    <strong>📝 Instructions:</strong> Choose the correct word or phrase from each dropdown menu.
+                </div>
+
+                <div class="cloze-text" id="article-text">
+                    <strong>Fast Fashion: A Price We Cannot Afford</strong><br><br>
+
+                    The fashion industry 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="has been producing" data-gap="36">
+                            <option value="">Choose...</option>
+                            <option value="produces">produces</option>
+                            <option value="has produced">has produced</option>
+                            <option value="has been producing">has been producing</option>
+                        </select>
+                    </span>
+                    cheap clothing at an alarming rate for decades. 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="Although" data-gap="37">
+                            <option value="">Choose...</option>
+                            <option value="However">However</option>
+                            <option value="Although">Although</option>
+                            <option value="Despite">Despite</option>
+                        </select>
+                    </span>
+                    consumers enjoy affordable fashion, the environmental and social costs are staggering.<br><br>
+
+                    <span class="gap">
+                        <select class="dropdown" data-answer="Firstly" data-gap="38">
+                            <option value="">Choose...</option>
+                            <option value="First">First</option>
+                            <option value="Firstly">Firstly</option>
+                            <option value="At first">At first</option>
+                        </select>
+                    </span>
+                    textile production consumes vast quantities of water. Garments 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="that,which" data-gap="39">
+                            <option value="">Choose...</option>
+                            <option value="that">that</option>
+                            <option value="which">which</option>
+                            <option value="who">who</option>
+                        </select>
+                    </span>
+                    are manufactured cheaply often require harmful chemicals 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="that,which" data-gap="40">
+                            <option value="">Choose...</option>
+                            <option value="that">that</option>
+                            <option value="which">which</option>
+                            <option value="who">who</option>
+                        </select>
+                    </span>
+                    pollute rivers and damage ecosystems. 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="In addition to this" data-gap="41">
+                            <option value="">Choose...</option>
+                            <option value="Also">Also</option>
+                            <option value="In addition to this">In addition to this</option>
+                            <option value="And">And</option>
+                        </select>
+                    </span>
+                    there are 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="fewer" data-gap="42">
+                            <option value="">Choose...</option>
+                            <option value="less">less</option>
+                            <option value="fewer">fewer</option>
+                            <option value="least">least</option>
+                        </select>
+                    </span>
+                    regulations in developing countries 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="where" data-gap="43">
+                            <option value="">Choose...</option>
+                            <option value="that">that</option>
+                            <option value="where">where</option>
+                            <option value="which">which</option>
+                        </select>
+                    </span>
+                    most fast fashion is produced.<br><br>
+
+                    <span class="gap">
+                        <select class="dropdown" data-answer="On the other hand" data-gap="44">
+                            <option value="">Choose...</option>
+                            <option value="However">However</option>
+                            <option value="On the other hand">On the other hand</option>
+                            <option value="But">But</option>
+                        </select>
+                    </span>
+                    some argue that cheap clothing 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="is" data-gap="45">
+                            <option value="">Choose...</option>
+                            <option value="is">is</option>
+                            <option value="are">are</option>
+                            <option value="has been">has been</option>
+                        </select>
+                    </span>
+                    essential for low-income families. 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="Nevertheless" data-gap="46">
+                            <option value="">Choose...</option>
+                            <option value="However">However</option>
+                            <option value="Nevertheless">Nevertheless</option>
+                            <option value="But">But</option>
+                        </select>
+                    </span>
+                    the long-term consequences 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="ought to" data-gap="47">
+                            <option value="">Choose...</option>
+                            <option value="should">should</option>
+                            <option value="ought to">ought to</option>
+                            <option value="must">must</option>
+                        </select>
+                    </span>
+                    be considered. 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="Unless" data-gap="48">
+                            <option value="">Choose...</option>
+                            <option value="If">If</option>
+                            <option value="Unless">Unless</option>
+                            <option value="When">When</option>
+                        </select>
+                    </span>
+                    we change our consumption patterns, future generations 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="will inherit" data-gap="49">
+                            <option value="">Choose...</option>
+                            <option value="inherit">inherit</option>
+                            <option value="will inherit">will inherit</option>
+                            <option value="would inherit">would inherit</option>
+                        </select>
+                    </span>
+                    a devastated planet.
+                </div>
+
+                <button class="check-btn" onclick="checkAnswers('article')">✓ Check My Answers</button>
+
+                <div class="feedback" id="article-feedback"></div>
+
+                <div class="grammar-note">
+                    <strong>📚 L1 Structures in This Article:</strong><br>
+                    • Present Perfect Continuous<br>
+                    • Complex sentence with 'although'<br>
+                    • Discourse markers (Firstly, In addition to this, On the other hand, Nevertheless)<br>
+                    • Defining relative clauses (that/which, where)<br>
+                    • Passive voice (are manufactured, is produced)<br>
+                    • Comparisons (fewer)<br>
+                    • Modal for obligation (ought to)<br>
+                    • Conditional with unless<br>
+                    • Future simple
+                </div>
+            </div>
+        </div>
+
+        <!-- STORY SECTION -->
+        <div id="story" class="genre-section">
+            <div class="card">
+                <h2 class="card-title">Story: A Shopping Dilemma</h2>
+                
+                <div class="instructions">
+                    <strong>📝 Instructions:</strong> Choose the correct word or phrase from each dropdown menu.
+                </div>
+
+                <div class="cloze-text" id="story-text">
+                    <strong>The Coat That Changed Everything</strong><br><br>
+
+                    Last winter I found myself standing in a department store 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="where" data-gap="50">
+                            <option value="">Choose...</option>
+                            <option value="that">that</option>
+                            <option value="where">where</option>
+                            <option value="which">which</option>
+                        </select>
+                    </span>
+                    I 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="had been shopping" data-gap="51">
+                            <option value="">Choose...</option>
+                            <option value="shopped">shopped</option>
+                            <option value="was shopping">was shopping</option>
+                            <option value="had been shopping">had been shopping</option>
+                        </select>
+                    </span>
+                    for years. 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="Holding" data-gap="52">
+                            <option value="">Choose...</option>
+                            <option value="Hold">Hold</option>
+                            <option value="Holding">Holding</option>
+                            <option value="Having held">Having held</option>
+                        </select>
+                    </span>
+                    two identical coats I faced a moral dilemma. One cost £30 and was made overseas under questionable conditions. The other, 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="which,that" data-gap="53">
+                            <option value="">Choose...</option>
+                            <option value="that">that</option>
+                            <option value="which">which</option>
+                            <option value="whose">whose</option>
+                        </select>
+                    </span>
+                    cost £150, was ethically produced in Britain.<br><br>
+
+                    In the past I 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="would have chosen" data-gap="54">
+                            <option value="">Choose...</option>
+                            <option value="would choose">would choose</option>
+                            <option value="would have chosen">would have chosen</option>
+                            <option value="will choose">will choose</option>
+                        </select>
+                    </span>
+                    the cheaper option without hesitation. 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="However" data-gap="55">
+                            <option value="">Choose...</option>
+                            <option value="But">But</option>
+                            <option value="However">However</option>
+                            <option value="Although">Although</option>
+                        </select>
+                    </span>
+                    <span class="gap">
+                        <select class="dropdown" data-answer="by the time" data-gap="56">
+                            <option value="">Choose...</option>
+                            <option value="when">when</option>
+                            <option value="by the time">by the time</option>
+                            <option value="after">after</option>
+                        </select>
+                    </span>
+                    I reached the checkout there 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="had been" data-gap="57">
+                            <option value="">Choose...</option>
+                            <option value="was">was</option>
+                            <option value="had been">had been</option>
+                            <option value="has been">has been</option>
+                        </select>
+                    </span>
+                    a shift in my thinking. I asked myself 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="whether" data-gap="58">
+                            <option value="">Choose...</option>
+                            <option value="if">if</option>
+                            <option value="whether">whether</option>
+                            <option value="that">that</option>
+                        </select>
+                    </span>
+                    saving money was worth supporting exploitation.<br><br>
+
+                    I 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="should have" data-gap="59">
+                            <option value="">Choose...</option>
+                            <option value="should">should</option>
+                            <option value="should have">should have</option>
+                            <option value="must have">must have</option>
+                        </select>
+                    </span>
+                    made this decision years ago. 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="Unless" data-gap="60">
+                            <option value="">Choose...</option>
+                            <option value="If">If</option>
+                            <option value="Unless">Unless</option>
+                            <option value="When">When</option>
+                        </select>
+                    </span>
+                    consumers demand ethical production, nothing 
+                    <span class="gap">
+                        <select class="dropdown" data-answer="will" data-gap="61">
+                            <option value="">Choose...</option>
+                            <option value="would">would</option>
+                            <option value="will">will</option>
+                            <option value="might">might</option>
+                        </select>
+                    </span>
+                    change. I bought the ethical coat and I have never regretted it.
+                </div>
+
+                <button class="check-btn" onclick="checkAnswers('story')">✓ Check My Answers</button>
+
+                <div class="feedback" id="story-feedback"></div>
+
+                <div class="grammar-note">
+                    <strong>📚 L1 Structures in This Story:</strong><br>
+                    • Relative clause with 'where'<br>
+                    • Past Perfect Continuous (had been shopping)<br>
+                    • Participial clause (Holding)<br>
+                    • Defining relative clause (which/that)<br>
+                    • Modal for past hypothetical (would have chosen)<br>
+                    • Discourse marker (However)<br>
+                    • Past perfect (by the time...had been)<br>
+                    • Embedded question (whether/if)<br>
+                    • Modal for past regret (should have)<br>
+                    • Conditional with unless<br>
+                    • Future simple for prediction
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        function showGenre(genre) {
+            const sections = document.querySelectorAll('.genre-section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            const pills = document.querySelectorAll('.nav-pill');
+            pills.forEach(pill => pill.classList.remove('active'));
+            
+            document.getElementById(genre).classList.add('active');
+            event.target.classList.add('active');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function checkAnswers(genre) {
+            const dropdowns = document.querySelectorAll(`#${genre}-text .dropdown`);
+            let correct = 0;
+            let total = dropdowns.length;
+
+            dropdowns.forEach(dropdown => {
+                const selected = dropdown.value;
+                const answers = dropdown.getAttribute('data-answer').split(',');
+                
+                if (answers.includes(selected)) {
+                    dropdown.classList.add('correct');
+                    dropdown.classList.remove('incorrect');
+                    correct++;
+                } else if (selected !== "") {
+                    dropdown.classList.add('incorrect');
+                    dropdown.classList.remove('correct');
+                }
+            });
+
+            const percentage = Math.round((correct / total) * 100);
+            const feedback = document.getElementById(`${genre}-feedback`);
+            
+            let message = '';
+            let className = '';
+
+            if (percentage === 100) {
+                className = 'success';
+                message = `<div class="score">🎉 Perfect! ${correct}/${total}</div>Excellent work! You've demonstrated strong command of L1 structures. You're showing the range needed for the exam!`;
+            } else if (percentage >= 70) {
+                className = 'partial';
+                message = `<div class="score">👍 Good! ${correct}/${total}</div>Well done! You're using most L1 structures correctly. Review the incorrect ones (shown in red) and focus on showing more variety.`;
+            } else {
+                className = 'partial';
+                message = `<div class="score">📚 Keep Practising! ${correct}/${total}</div>You're making progress! L1 requires sophisticated structures. Review the grammar notes and try again. Remember - it's about showing RANGE!`;
+            }
+
+            feedback.className = `feedback ${className} show`;
+            feedback.innerHTML = message;
+            feedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    </script>
+</body>
+</html>
